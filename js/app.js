@@ -61,7 +61,51 @@ document.getElementById("candidateForm")
 });
 
 function renderCandidates(){
+tableBody.innerHTML += `
+<tr>
+    <td>${candidate.applicationId}</td>
+    <td>${candidate.candidateName}</td>
+    <td>${candidate.role}</td>
 
+    <td>${candidate.status}</td>
+
+    <td>
+
+        <select
+        onchange="updateStatus('${candidate.applicationId}', this.value)"
+        >
+
+            <option value="Applied"
+            ${candidate.status==="Applied" ? "selected":""}>
+            Applied
+            </option>
+
+            <option value="Screening"
+            ${candidate.status==="Screening" ? "selected":""}>
+            Screening
+            </option>
+
+            <option value="Interview Scheduled"
+            ${candidate.status==="Interview Scheduled" ? "selected":""}>
+            Interview Scheduled
+            </option>
+
+            <option value="Selected"
+            ${candidate.status==="Selected" ? "selected":""}>
+            Selected
+            </option>
+
+            <option value="Rejected"
+            ${candidate.status==="Rejected" ? "selected":""}>
+            Rejected
+            </option>
+
+        </select>
+
+    </td>
+
+</tr>
+`;
     const tableBody =
     document.getElementById("candidateTableBody");
 
@@ -95,7 +139,20 @@ renderCandidates();document
         document.getElementById("candidateName").value,
 
         candidateId:
-        document.getElementById("candidateId").value,
+document.getElementById("appliedCount").innerText =
+candidates.filter(c=>c.status==="Applied").length;
+
+document.getElementById("screeningCount").innerText =
+candidates.filter(c=>c.status==="Screening").length;
+
+document.getElementById("interviewCount").innerText =
+candidates.filter(c=>c.status==="Interview Scheduled").length;
+
+document.getElementById("selectedCount").innerText =
+candidates.filter(c=>c.status==="Selected").length;
+
+document.getElementById("rejectedCount").innerText =
+candidates.filter(c=>c.status==="Rejected").length;        document.getElementById("candidateId").value,
 
         email:
         document.getElementById("email").value,
@@ -117,3 +174,25 @@ renderCandidates();document
     document.getElementById("candidateForm").reset();
 
 });
+function updateStatus(applicationId, newStatus){
+
+    candidates = candidates.map(candidate => {
+
+        if(candidate.applicationId === applicationId){
+
+            candidate.status = newStatus;
+
+        }
+
+        return candidate;
+
+    });
+
+    localStorage.setItem(
+        "candidates",
+        JSON.stringify(candidates)
+    );
+
+    renderCandidates();
+
+}
