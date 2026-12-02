@@ -44,3 +44,32 @@ button{
 button:hover{
     background:#005fa3;
 }
+.stats{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+}
+
+.card{
+    background:#0078d7;
+    color:white;
+    padding:15px;
+    border-radius:5px;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:10px;
+}
+
+table th{
+    background:#0078d7;
+    color:white;
+}
