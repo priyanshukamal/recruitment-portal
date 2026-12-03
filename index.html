@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recruitment Portal</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,112 +14,97 @@
 
     <form id="candidateForm">
 
-        <input
-            type="text"
-            id="candidateName"
-            placeholder="Candidate Name"
-            required
-        >
+        <input type="text" id="candidateName" placeholder="Candidate Name" required>
 
-        <input
-            type="text"
-            id="candidateId"
-            placeholder="Candidate ID"
-            required
-        >
+        <input type="text" id="candidateId" placeholder="Candidate ID" required>
 
-        <input
-            type="email"
-            id="email"
-            placeholder="Email"
-            required
-        >
+        <input type="email" id="email" placeholder="Email" required>
 
-        <input
-            type="text"
-            id="role"
-            placeholder="Applied Role"
-            required
-        >
+        <input type="text" id="role" placeholder="Applied Role" required>
 
-        <input
-            type="number"
-            id="experience"
-            placeholder="Experience (Years)"
-            required
-        >
+        <input type="number" id="experience" placeholder="Experience (Years)" required>
 
-        <input
-            type="text"
-            id="skills"
-            placeholder="Skills"
-            required
-        >
+        <input type="text" id="skills" placeholder="Skills" required>
 
-        <button type="submit">
-            Register Candidate
-        </button>
+        <button type="submit">Register Candidate</button>
 
     </form>
-<hr>
 
-<h2>Recruitment Dashboard</h2>
+    <hr>
 
-<div class="stats">
+    <div class="filters">
 
-    <div class="card">
-        Applied:
-        <span id="appliedCount">0</span>
+        <input
+            type="text"
+            id="roleFilter"
+            placeholder="Filter by Role"
+            onkeyup="renderCandidates()">
+
+        <select
+            id="statusFilter"
+            onchange="renderCandidates()">
+
+            <option value="">All Status</option>
+            <option value="Applied">Applied</option>
+            <option value="Screening">Screening</option>
+            <option value="Interview Scheduled">Interview Scheduled</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+
+        </select>
+
     </div>
 
-</div>
-<div class="stats">
+    <h2>Recruitment Dashboard v1.1 </h2>
 
-    <div class="card">
-        Applied:
-        <span id="appliedCount">0</span>
+    <div class="stats">
+
+        <div class="card">
+            Applied:
+            <span id="appliedCount">0</span>
+        </div>
+
+        <div class="card">
+            Screening:
+            <span id="screeningCount">0</span>
+        </div>
+
+        <div class="card">
+            Interview:
+            <span id="interviewCount">0</span>
+        </div>
+
+        <div class="card">
+            Selected:
+            <span id="selectedCount">0</span>
+        </div>
+
+        <div class="card">
+            Rejected:
+            <span id="rejectedCount">0</span>
+        </div>
+
     </div>
 
-    <div class="card">
-        Screening:
-        <span id="screeningCount">0</span>
-    </div>
+    <table>
 
-    <div class="card">
-        Interview:
-        <span id="interviewCount">0</span>
-    </div>
+        <thead>
 
-    <div class="card">
-        Selected:
-        <span id="selectedCount">0</span>
-    </div>
+        <tr>
+            <th>Application ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
 
-    <div class="card">
-        Rejected:
-        <span id="rejectedCount">0</span>
-    </div>
+        </thead>
 
-</div>
-<table>
+        <tbody id="candidateTableBody">
 
-    <thead>
+        </tbody>
 
-    <tr>
-        <th>Application ID</th>
-        <th>Name</th>
-        <th>Role</th>
-        <th>Status</th>
-	<th>Action</th>
-    </tr>
-
-    </thead>
-
-    <tbody id="candidateTableBody">
-
-    </tbody>
-
-</table>
+    </table>
 
 </div>
 

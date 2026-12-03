@@ -5,7 +5,8 @@ function generateReferenceId() {
     return "APP-" + Date.now();
 }
 
-document.getElementById("candidateForm")
+document
+.getElementById("candidateForm")
 .addEventListener("submit", function(e){
 
     e.preventDefault();
@@ -14,7 +15,7 @@ document.getElementById("candidateForm")
     document.getElementById("candidateId").value;
 
     const exists = candidates.find(
-        candidate => candidate.candidateId === candidateId
+        c => c.candidateId === candidateId
     );
 
     if(exists){
@@ -60,128 +61,12 @@ document.getElementById("candidateForm")
 
 });
 
-function renderCandidates(){
-tableBody.innerHTML += `
-<tr>
-    <td>${candidate.applicationId}</td>
-    <td>${candidate.candidateName}</td>
-    <td>${candidate.role}</td>
-
-    <td>${candidate.status}</td>
-
-    <td>
-
-        <select
-        onchange="updateStatus('${candidate.applicationId}', this.value)"
-        >
-
-            <option value="Applied"
-            ${candidate.status==="Applied" ? "selected":""}>
-            Applied
-            </option>
-
-            <option value="Screening"
-            ${candidate.status==="Screening" ? "selected":""}>
-            Screening
-            </option>
-
-            <option value="Interview Scheduled"
-            ${candidate.status==="Interview Scheduled" ? "selected":""}>
-            Interview Scheduled
-            </option>
-
-            <option value="Selected"
-            ${candidate.status==="Selected" ? "selected":""}>
-            Selected
-            </option>
-
-            <option value="Rejected"
-            ${candidate.status==="Rejected" ? "selected":""}>
-            Rejected
-            </option>
-
-        </select>
-
-    </td>
-
-</tr>
-`;
-    const tableBody =
-    document.getElementById("candidateTableBody");
-
-    tableBody.innerHTML = "";
-
-    candidates.forEach(candidate => {
-
-        tableBody.innerHTML += `
-        <tr>
-            <td>${candidate.applicationId}</td>
-            <td>${candidate.candidateName}</td>
-            <td>${candidate.role}</td>
-            <td>${candidate.status}</td>
-        </tr>
-        `;
-    });
-
-    document.getElementById("appliedCount").innerText =
-    candidates.filter(c=>c.status==="Applied").length;
-}
-
-renderCandidates();document
-.getElementById("candidateForm")
-.addEventListener("submit", function(event){
-
-    event.preventDefault();
-
-    const candidate = {
-
-        candidateName:
-        document.getElementById("candidateName").value,
-
-        candidateId:
-document.getElementById("appliedCount").innerText =
-candidates.filter(c=>c.status==="Applied").length;
-
-document.getElementById("screeningCount").innerText =
-candidates.filter(c=>c.status==="Screening").length;
-
-document.getElementById("interviewCount").innerText =
-candidates.filter(c=>c.status==="Interview Scheduled").length;
-
-document.getElementById("selectedCount").innerText =
-candidates.filter(c=>c.status==="Selected").length;
-
-document.getElementById("rejectedCount").innerText =
-candidates.filter(c=>c.status==="Rejected").length;        document.getElementById("candidateId").value,
-
-        email:
-        document.getElementById("email").value,
-
-        role:
-        document.getElementById("role").value,
-
-        experience:
-        document.getElementById("experience").value,
-
-        skills:
-        document.getElementById("skills").value
-    };
-
-    console.log(candidate);
-
-    alert("Candidate Registered Successfully!");
-
-    document.getElementById("candidateForm").reset();
-
-});
 function updateStatus(applicationId, newStatus){
 
     candidates = candidates.map(candidate => {
 
         if(candidate.applicationId === applicationId){
-
             candidate.status = newStatus;
-
         }
 
         return candidate;
@@ -194,5 +79,102 @@ function updateStatus(applicationId, newStatus){
     );
 
     renderCandidates();
-
 }
+
+function renderCandidates(){
+
+    const tableBody =
+    document.getElementById("candidateTableBody");
+
+    tableBody.innerHTML = "";
+
+    const roleFilter =
+    document.getElementById("roleFilter").value.toLowerCase();
+
+    const statusFilter =
+    document.getElementById("statusFilter").value;
+
+    candidates
+    .filter(candidate =>
+
+        candidate.role
+        .toLowerCase()
+        .includes(roleFilter)
+
+        &&
+
+        (
+            statusFilter === ""
+            ||
+            candidate.status === statusFilter
+        )
+
+    )
+    .forEach(candidate => {
+
+        tableBody.innerHTML += `
+        <tr>
+
+            <td>${candidate.applicationId}</td>
+
+            <td>${candidate.candidateName}</td>
+
+            <td>${candidate.role}</td>
+
+            <td>${candidate.status}</td>
+
+            <td>
+
+                <select onchange="updateStatus('${candidate.applicationId}', this.value)">
+
+                    <option value="Applied"
+                    ${candidate.status==="Applied" ? "selected" : ""}>
+                    Applied
+                    </option>
+
+                    <option value="Screening"
+                    ${candidate.status==="Screening" ? "selected" : ""}>
+                    Screening
+                    </option>
+
+                    <option value="Interview Scheduled"
+                    ${candidate.status==="Interview Scheduled" ? "selected" : ""}>
+                    Interview Scheduled
+                    </option>
+
+                    <option value="Selected"
+                    ${candidate.status==="Selected" ? "selected" : ""}>
+                    Selected
+                    </option>
+
+                    <option value="Rejected"
+                    ${candidate.status==="Rejected" ? "selected" : ""}>
+                    Rejected
+                    </option>
+
+                </select>
+
+            </td>
+
+        </tr>
+        `;
+
+    });
+
+    document.getElementById("appliedCount").innerText =
+    candidates.filter(c => c.status === "Applied").length;
+
+    document.getElementById("screeningCount").innerText =
+    candidates.filter(c => c.status === "Screening").length;
+
+    document.getElementById("interviewCount").innerText =
+    candidates.filter(c => c.status === "Interview Scheduled").length;
+
+    document.getElementById("selectedCount").innerText =
+    candidates.filter(c => c.status === "Selected").length;
+
+    document.getElementById("rejectedCount").innerText =
+    candidates.filter(c => c.status === "Rejected").length;
+}
+
+renderCandidates();
