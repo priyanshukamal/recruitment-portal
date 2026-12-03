@@ -1,0 +1,9 @@
+{
+  "name": "recruitment-portal",
+  "version": "1.0.0",
+  "description": "Recruitment and Applicant Tracking Portal",
+  "main": "index.html",
+  "scripts": {
+    "test": "node tests/app.test.js"
+  }
+}
