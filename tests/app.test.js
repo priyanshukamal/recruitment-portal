@@ -14,6 +14,8 @@ try {
     checkFile("index.html");
     checkFile("css/style.css");
     checkFile("js/app.js");
+    // checkFile("abc.js");
+
 
     console.log("All tests passed");
 
